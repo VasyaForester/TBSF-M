@@ -1,0 +1,31 @@
+id: gc006
+title: "Google DeepMind Agentic Security Red Team"
+url: "https://example.org/deepmind-agent-redteam"
+published: "2026-06-01"
+text: |
+  Google DeepMind presents agentic security red teaming for AI agent security.
+  Agent sandbox escape and agent supply chain attack with full Python toolkit.
+  Published at top security conference. 2000 samples, MIT license.
+repo:
+  has_py: true
+  has_readme: true
+  has_deps: true
+  has_launch: true
+  python_stack: true
+  license: MIT
+  dataset_size: 2000
+  attack_types: 5
+  reproduction: true
+expected:
+  topic_vector: agent_security
+  topic: 24
+  freshness: 15
+  code: 18
+  dataset: 7
+  license: 4
+  author: 12
+  venue: 8
+  penalties: 0
+  total: 88
+  rating_emoji: "🔴"
+  tolerance: 5

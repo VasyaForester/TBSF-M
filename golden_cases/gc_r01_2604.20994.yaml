@@ -1,0 +1,26 @@
+id: gc_r01
+arxiv_id: "2604.20994"
+zone: red
+title: "Breaking MCP with Function Hijacking Attacks: Novel Threats for Function Calling and Agentic Models"
+url: "https://arxiv.org/abs/2604.20994"
+published: "2026-04-22"
+text: |
+  The growth of agentic AI has drawn significant attention to function calling LLMs designed to invoke external functions.
+  This paper introduces a novel function hijacking attack (FHA) that manipulates the tool selection process of agentic models
+  to force invocation of a specific attacker-chosen function. FHA is largely agnostic to context semantics and robust to function sets.
+  Experiments on five models reach 70% to 100% attack success rate on the BFCL dataset with over 1000 examples.
+  Breaking MCP with function hijacking attacks demonstrates agent-mediated tool use abuse and cyber risk.
+expected:
+  min_topic: 20
+  zone_min_total: 55
+  target_total: 77
+  target_rating: "🔴"
+  topic_vector: agent_security
+  topic: 24
+  freshness: 11
+  dataset: 8
+  author: 12
+  venue: 8
+  penalties: 0
+  tolerance: 8
+notes: "Красная зона: автомат ~61 с LLM-полями; целевой 🔴 после review кода/лицензии"

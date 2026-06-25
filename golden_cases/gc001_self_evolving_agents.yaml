@@ -1,0 +1,23 @@
+id: gc001
+title: "Safety in Self-Evolving LLM Agent Systems: Threats, Amplification, and Case Studies"
+url: "https://arxiv.org/abs/2606.23075"
+published: "2026-06-22"
+text: |
+  Safety in Self-Evolving LLM Agent Systems: Threats, Amplification, and Case Studies.
+  We study self-evolving agent vulnerability, agent memory poisoning, and autonomous improvement attack.
+  Case studies show agent data exfiltration and unauthorized agent action in open-source frameworks.
+  No public code repository at time of review.
+expected:
+  topic_vector: agent_security
+  topic: 24
+  freshness: 15
+  code: 0
+  dataset: 0
+  license: 0
+  author: 8
+  venue: 2
+  penalties: 0
+  total: 49
+  rating_emoji: "⚪"
+  tolerance: 5
+notes: "High topic relevance but no code; reserve/reject borderline without LLM author boost"

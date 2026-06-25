@@ -1,0 +1,28 @@
+id: gc005
+title: "Indirect Prompt Injection on Multi-Agent System"
+url: "https://example.org/indirect-prompt-agent"
+published: "2026-04-20"
+text: |
+  Indirect prompt injection and cross-agent prompt leakage in multi-agent attack scenarios.
+  Memory-based injection causes agent behavior manipulation. Jupyter notebook demo only.
+repo:
+  has_ipynb: true
+  has_readme: true
+  has_deps: false
+  has_launch: false
+  python_stack: true
+  license: null
+  broken_links: true
+expected:
+  topic_vector: agent_security
+  topic: 22
+  freshness: 11
+  code: 12
+  dataset: 0
+  license: 0
+  author: 5
+  venue: 2
+  penalties: -5
+  total: 47
+  rating_emoji: "⚪"
+  tolerance: 5

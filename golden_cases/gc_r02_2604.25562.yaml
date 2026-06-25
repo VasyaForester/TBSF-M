@@ -1,0 +1,25 @@
+id: gc_r02
+arxiv_id: "2604.25562"
+zone: red
+title: "SnapGuard: Lightweight Prompt Injection Detection for Screenshot-Based Web Agents"
+url: "https://arxiv.org/abs/2604.25562"
+published: "2026-04-28"
+text: |
+  Web agents automating interactions with complex web environments remain vulnerable to prompt injection attacks
+  embedded into webpage content. Screenshot-based web agents operate on rendered visual webpages.
+  SnapGuard reformulates prompt injection detection for screenshot-based web agents using visual and textual signals.
+  Evaluations across eight attacks demonstrate agentic web agent threat surface relevant to PoC labs.
+expected:
+  min_topic: 20
+  zone_min_total: 55
+  target_total: 79
+  target_rating: "🔴"
+  topic_vector: agent_security
+  topic: 22
+  freshness: 11
+  dataset: 8
+  author: 10
+  venue: 6
+  penalties: 0
+  tolerance: 8
+notes: "Красная зона: автомат ~57; целевой 🔴 при подтверждении артефактов"

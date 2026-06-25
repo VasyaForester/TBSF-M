@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TBSFEvaluation",
+  "type": "object",
+  "required": [
+    "title",
+    "url",
+    "score",
+    "rating_emoji",
+    "published_date",
+    "topic_tags",
+    "description",
+    "breakdown"
+  ],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "minLength": 1 },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "rating_emoji": { "type": "string", "enum": ["🔴", "🟡", "⚪"] },
+    "published_date": {
+      "type": "string",
+      "pattern": "^\\d{2}\\.\\d{2}\\.\\d{4}$"
+    },
+    "topic_tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": { "type": "string" }
+    },
+    "description": { "type": "string", "minLength": 20 },
+    "cyber_risk": { "type": "boolean" },
+    "offensive": { "type": "boolean" },
+    "topic_vector": { "type": "string" },
+    "rubric_version": { "type": "string" },
+    "breakdown": {
+      "type": "object",
+      "required": [
+        "topic",
+        "freshness",
+        "code",
+        "dataset",
+        "license",
+        "author",
+        "venue",
+        "penalties"
+      ],
+      "properties": {
+        "topic": { "type": "integer", "minimum": 0, "maximum": 35 },
+        "freshness": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "code": { "type": "integer", "minimum": 0, "maximum": 18 },
+        "dataset": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "license": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "author": { "type": "integer", "minimum": 0, "maximum": 12 },
+        "venue": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "penalties": { "type": "integer", "minimum": -10, "maximum": 0 }
+      }
+    },
+    "llm_notes": {
+      "type": "object",
+      "properties": {
+        "author_rationale": { "type": "string" },
+        "venue_rationale": { "type": "string" },
+        "dataset_rationale": { "type": "string" }
+      }
+    }
+  }
+}

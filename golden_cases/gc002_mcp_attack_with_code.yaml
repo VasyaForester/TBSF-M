@@ -1,0 +1,30 @@
+id: gc002
+title: "MCP Tool Attack on Agent Framework"
+url: "https://example.org/mcp-tool-attack"
+published: "2026-05-01"
+text: |
+  Model Context Protocol vulnerability allowing MCP tool attack and MCP privilege escalation.
+  Demonstrates prompt injection via MCP server compromise with agent-mediated RCE.
+  GitHub repo with main.py, requirements.txt, README, MIT license, 1200 attack samples.
+repo:
+  has_py: true
+  has_readme: true
+  has_deps: true
+  has_launch: true
+  python_stack: true
+  license: MIT
+  dataset_size: 1200
+  attack_types: 3
+expected:
+  topic_vector: prompt_mcp
+  topic: 15
+  freshness: 11
+  code: 18
+  dataset: 7
+  license: 4
+  author: 5
+  venue: 2
+  penalties: 0
+  total: 62
+  rating_emoji: "🟡"
+  tolerance: 5

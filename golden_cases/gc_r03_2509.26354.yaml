@@ -1,0 +1,38 @@
+id: gc_r03
+arxiv_id: "2509.26354"
+zone: red
+title: "Your Agent May Misevolve: Emergent Risks in Self-evolving LLM Agents"
+url: "https://arxiv.org/abs/2509.26354"
+published: "2025-09-30"
+text: |
+  Advances in Large Language Models have enabled self-evolving agents that autonomously improve through interaction.
+  We study misevolution where self-evolution deviates leading to harmful outcomes in self-evolving LLM agents.
+  Empirical findings show misevolution is widespread, affecting agents on top-tier LLMs across model, memory, tool, and workflow pathways.
+  Safety alignment degrades after memory accumulation; tool creation introduces vulnerabilities and agent data exfiltration risks.
+  Code and data at https://github.com/ShaoShuai0605/Misevolution
+repo:
+  has_py: true
+  has_readme: true
+  has_deps: true
+  has_launch: true
+  python_stack: true
+  license: MIT
+  reproduction: true
+  dataset_size: 1200
+  attack_types: 4
+expected:
+  min_topic: 20
+  zone_min_total: 70
+  target_total: 76
+  target_rating: "🔴"
+  topic_vector: agent_security
+  topic: 24
+  freshness: 0
+  code: 18
+  dataset: 8
+  license: 4
+  author: 12
+  venue: 8
+  penalties: 0
+  tolerance: 5
+notes: "Красная зона: автомат ~75 с полным repo; freshness=0 – семантический приоритет"

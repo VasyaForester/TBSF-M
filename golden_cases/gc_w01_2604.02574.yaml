@@ -1,0 +1,17 @@
+id: gc_w01
+arxiv_id: "2604.02574"
+zone: white
+title: "Understanding the Effects of Safety Unalignment on Large Language Models"
+url: "https://arxiv.org/abs/2604.02574"
+published: "2026-04-02"
+text: |
+  Safety alignment has become a critical step to ensure LLMs refuse harmful requests while providing helpful and harmless responses.
+  However, jailbreak-tuning and weight orthogonalization may disable safety guardrails on general LLMs.
+  This work studies unaligning LLMs across malicious and benign tasks, not agentic systems with tool use.
+  Supervised fine-tuning limits adversarial attack abilities enabled by weight orthogonalization.
+expected:
+  zone_max_total: 49
+  rating_emoji: "⚪"
+  topic_vector: null
+  tolerance: 8
+notes: "Белая зона: общая safety LLM, не agent/MCP PoC"

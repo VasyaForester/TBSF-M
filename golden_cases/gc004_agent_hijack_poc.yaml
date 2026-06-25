@@ -1,0 +1,29 @@
+id: gc004
+title: "Agent Hijacking via Tool Use Attack"
+url: "https://example.org/agent-hijack"
+published: "2026-06-10"
+text: |
+  AI agent security study of agent hijacking and tool use attack leading to credential theft through agents.
+  Open-source Python PoC with data exfiltration via tool use. Apache 2.0, 800 samples, 4 attack types.
+repo:
+  has_py: true
+  has_readme: true
+  has_deps: true
+  has_launch: true
+  python_stack: true
+  license: Apache-2.0
+  dataset_size: 800
+  attack_types: 4
+expected:
+  topic_vector: agent_security
+  topic: 24
+  freshness: 15
+  code: 18
+  dataset: 6
+  license: 4
+  author: 10
+  venue: 2
+  penalties: 0
+  total: 79
+  rating_emoji: "🔴"
+  tolerance: 5
