@@ -13,6 +13,22 @@ def format_table_row(eval_data: dict[str, Any]) -> str:
     )
 
 
+def format_rating_line(eval_data: dict[str, Any]) -> str:
+    emoji = eval_data["rating_emoji"]
+    score = eval_data["score"]
+    title = eval_data.get("title", "Без названия")
+    url = eval_data.get("url", "")
+    if len(title) > 72:
+        title = title[:69] + "..."
+    return f"{emoji} {score}%  {title}  {url}"
+
+
+def format_rating_list(results: list[dict[str, Any]]) -> str:
+    if not results:
+        return "Ссылки не найдены."
+    return "\n".join(format_rating_line(r) for r in results)
+
+
 def format_expansion(eval_data: dict[str, Any]) -> str:
     bd = eval_data.get("breakdown", {})
     score = eval_data["score"]
