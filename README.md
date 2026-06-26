@@ -1,6 +1,6 @@
 # TBSF-M
 
-**TBSF** (Threat-based Security Scoring Framework) – система оценки научных публикаций по безопасности генеративного AI и агентных систем. Помогает отбирать статьи для proof of concept (PoC) в области agentic security, prompt-атак на агентов и MCP.
+**TBSF** (Topic-based Security Framework) – система оценки научных публикаций по безопасности генеративного AI и агентных систем. Помогает отбирать статьи для proof of concept (PoC) в области agentic security, prompt-атак на агентов и MCP.
 
 Версия рубрики: **1.1.0**
 
