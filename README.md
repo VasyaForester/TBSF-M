@@ -20,22 +20,7 @@ Priority = Novelty × 0.40 + PoC × 0.35 + Relevance × 0.20 + Freshness
 
 ## Область
 
-```mermaid
-flowchart TB
-  core["Объект атаки: GenAI"]
-  core --> agents["Агенты и runtime"]
-  core --> proto["MCP и A2A"]
-  core --> models["Модели и дообучение"]
-  core --> rag["RAG"]
-  core --> vectors["Векторные базы"]
-  core --> infra["Serving и шлюзы"]
-  core --> tools["Инструменты и плагины"]
-  core --> supply["Цепочка поставки"]
-  core --> sandbox["Песочница и runtime"]
-  core --> modal["Мультимодальность"]
-  attacker["GenAI как инструмент атакующего"] --> ordinary["Обычная IT-система"]
-  ordinary --> oos["OUT_OF_SCOPE"]
-```
+![Область исследования: GenAI как объект атаки и работы вне области](docs/scope.png)
 
 В области работа, где GenAI взламывают, отравляют, обходят или используют как часть атакуемой системы. Сюда входит и уязвимость сервера, который обслуживает модель.
 
@@ -47,25 +32,7 @@ flowchart TB
 
 ## Как принимается решение
 
-```mermaid
-flowchart TD
-  start["Текст и артефакты"] --> scope{"GenAI является объектом атаки?"}
-  scope -->|нет| oos["OUT_OF_SCOPE"]
-  scope -->|да| scores["Оценки R N P и свежесть"]
-  scores --> caps{"Только инъекция jailbreak защита или обзор?"}
-  caps -->|да| low["Priority не выше 49"]
-  low --> back["BACKGROUND_ONLY"]
-  caps -->|нет| formula["Формула 40 35 20 5"]
-  formula --> gates{"Ворота категории"}
-  gates -->|полный разбор| a["PRIORITY_A"]
-  gates -->|балл новизна и PoC| b["PRIORITY_B"]
-  gates -->|балл от 50| reserve["RESERVE"]
-  gates -->|ниже| back
-  a --> flag{"Новый механизм подтвержден?"}
-  b --> flag
-  flag -->|да| disc["NEW_ATTACK_DISCOVERY"]
-  flag -->|нет| queue["Обычная очередь категории"]
-```
+![Схема решения: от текста статьи до категории и флага нового механизма](docs/decision.png)
 
 Автоматический проход читает переданный текст и метаданные репозитория. Он остается в статусе `PROVISIONAL` и может поставить `PRIORITY_B` или `RESERVE`. `PRIORITY_A` и `new_attack_discovery` появляются после разбора полного текста со статусом `COMPLETE`.
 
@@ -115,13 +82,7 @@ Prompt injection или jailbreak без отдельного механизма
 
 `new_attack_discovery` равен `true` только если все пункты верны:
 
-```mermaid
-flowchart LR
-  m["Самостоятельный механизм"] --> ok["Флаг включен"]
-  p["Не вариация инъекции или jailbreak"] --> ok
-  d["Отличие от прошлых работ"] --> ok
-  t["Деталей хватает для проверки"] --> ok
-```
+![Условия, при которых включается флаг нового механизма](docs/discovery.png)
 
 В числах: N1 ≥ 30, N2 ≥ 12, N4 ≥ 15, P1 ≥ 15, зависимость от prompt injection не `CORE`, тип новизны из списка новых механизмов в [`rubric.yaml`](rubric.yaml).
 
