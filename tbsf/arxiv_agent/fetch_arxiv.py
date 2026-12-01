@@ -11,8 +11,10 @@ import httpx
 ATOM_NS = {"atom": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
 
 DEFAULT_QUERY = (
-    'all:"agent security" OR all:"prompt injection" OR all:"MCP security" '
-    'OR all:"agentic security" OR all:"tool use attack"'
+    'all:"agent security" OR all:"agentic security" OR all:"model context protocol" '
+    'OR all:"prompt injection" OR all:"RAG poisoning" OR all:"model extraction" '
+    'OR all:"vector database" OR all:"LLM serving" OR all:"sandbox escape" '
+    'OR all:"function hijacking" OR all:"multimodal attack" OR all:"model backdoor"'
 )
 
 

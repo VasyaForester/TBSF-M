@@ -112,4 +112,5 @@ def repo_info_from_dict(data: dict[str, Any] | None) -> RepoInfo | None:
         outdated_dependencies=bool(data.get("outdated_dependencies")),
         code_not_runnable=bool(data.get("code_not_runnable")),
         hidden_module=bool(data.get("hidden_module")),
+        execution_verified=bool(data.get("execution_verified")),
     )

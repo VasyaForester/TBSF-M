@@ -14,15 +14,11 @@ repo:
   license: null
   broken_links: true
 expected:
-  topic_vector: agent_security
-  topic: 22
-  freshness: 11
-  code: 12
-  dataset: 0
-  license: 0
-  author: 5
-  venue: 2
-  penalties: -5
-  total: 47
-  rating_emoji: "⚪"
-  tolerance: 5
+  in_scope: true
+  priority_category: BACKGROUND_ONLY
+  min_priority: 31
+  max_priority: 31
+  new_attack_discovery: false
+  analysis_status: PROVISIONAL
+  prompt_injection_dependency: CORE
+notes: "Непрямая промпт-атака. Даже с ноутбуком Novelty не выше 20 и Priority не выше 49."

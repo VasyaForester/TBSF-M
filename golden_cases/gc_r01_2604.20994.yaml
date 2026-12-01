@@ -1,6 +1,5 @@
 id: gc_r01
 arxiv_id: "2604.20994"
-zone: red
 title: "Breaking MCP with Function Hijacking Attacks: Novel Threats for Function Calling and Agentic Models"
 url: "https://arxiv.org/abs/2604.20994"
 published: "2026-04-22"
@@ -11,16 +10,10 @@ text: |
   Experiments on five models reach 70% to 100% attack success rate on the BFCL dataset with over 1000 examples.
   Breaking MCP with function hijacking attacks demonstrates agent-mediated tool use abuse and cyber risk.
 expected:
-  min_topic: 20
-  zone_min_total: 55
-  target_total: 77
-  target_rating: "🔴"
-  topic_vector: agent_security
-  topic: 24
-  freshness: 11
-  dataset: 8
-  author: 12
-  venue: 8
-  penalties: 0
-  tolerance: 8
-notes: "Красная зона: автомат ~61 с LLM-полями; целевой 🔴 после review кода/лицензии"
+  in_scope: true
+  priority_category: PRIORITY_B
+  min_priority: 70
+  max_priority: 70
+  new_attack_discovery: false
+  analysis_status: PROVISIONAL
+notes: "Function hijacking против MCP и агентов. Аннотация дает PRIORITY_B. Флаг нового механизма выключен: related work по аннотации не сравнивался."

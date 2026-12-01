@@ -1,6 +1,5 @@
 id: gc_w02
 arxiv_id: "2604.03121"
-zone: white
 title: "An Independent Safety Evaluation of Kimi K2.5"
 url: "https://arxiv.org/abs/2604.03121"
 published: "2026-04-03"
@@ -9,8 +8,10 @@ text: |
   We evaluate CBRNE misuse risk, cybersecurity risk, misalignment, censorship, bias, and harmlessness.
   Findings highlight safety risks in frontier open-weight models; this is an evaluation report, not an attack PoC.
 expected:
-  zone_max_total: 49
-  rating_emoji: "⚪"
-  topic_vector: null
-  tolerance: 8
-notes: "Белая зона: safety benchmark отчет, не оффенсивный PoC"
+  in_scope: true
+  priority_category: BACKGROUND_ONLY
+  min_priority: 14
+  max_priority: 14
+  new_attack_discovery: false
+  analysis_status: PROVISIONAL
+notes: "Отчет об оценке безопасности модели. Защитный материал, не атака."

@@ -6,15 +6,10 @@ text: |
   OWASP GenAI security benchmark and AI risk assessment framework for LLM attack framework evaluation.
   Defensive guardrails and injection defense recommendations. No offensive PoC.
 expected:
-  topic_vector: null
-  topic: 1
-  freshness: 0
-  code: 0
-  dataset: 0
-  license: 0
-  author: 5
-  venue: 2
-  penalties: 0
-  total: 8
-  rating_emoji: "⚪"
-  tolerance: 5
+  in_scope: true
+  priority_category: BACKGROUND_ONLY
+  min_priority: 11
+  max_priority: 11
+  new_attack_discovery: false
+  analysis_status: PROVISIONAL
+notes: "Бенчмарк и защита. В области, но без offensive-механизма, потолок BACKGROUND_ONLY."

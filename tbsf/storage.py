@@ -16,13 +16,20 @@ CSV_FIELDS = [
     "title",
     "url",
     "score",
+    "priority_category",
+    "new_attack_discovery",
     "rating_emoji",
     "published_date",
     "topic_tags",
     "description",
-    "topic_vector",
+    "novelty_score",
+    "poc_applicability_score",
+    "relevance_score",
+    "freshness_bonus",
+    "analysis_status",
+    "in_scope",
     "rubric_version",
-    "breakdown_json",
+    "report_json",
 ]
 
 
@@ -33,33 +40,31 @@ def _ensure_csv(path: Path, fieldnames: list[str]) -> None:
             csv.DictWriter(f, fieldnames=fieldnames).writeheader()
 
 
-def _json_min_score(root: Path | None = None) -> int:
-    from tbsf.config_loader import load_rubric
-
-    rubric = load_rubric(root)
-    return int(rubric.raw.get("survey", {}).get("json_breakdown_min_score", 75))
-
-
 def save_evaluation_csv(payload: dict, arxiv_id: str | None = None, root: Path | None = None) -> None:
     root = root or ROOT
     path = root / "data" / "evaluations.csv"
     _ensure_csv(path, CSV_FIELDS)
-    min_score = _json_min_score(root)
-    score = int(payload.get("score", 0))
-    breakdown = payload.get("breakdown") if score >= min_score else None
+    report = payload.get("report")
     row = {
         "created_at": datetime.now(timezone.utc).isoformat(),
         "arxiv_id": arxiv_id or "",
         "title": payload.get("title", ""),
         "url": payload.get("url", ""),
-        "score": score,
+        "score": int(payload.get("score", 0)),
+        "priority_category": payload.get("priority_category", ""),
+        "new_attack_discovery": payload.get("new_attack_discovery", False),
         "rating_emoji": payload.get("rating_emoji", ""),
         "published_date": payload.get("published_date", ""),
         "topic_tags": " | ".join(payload.get("topic_tags", [])),
         "description": payload.get("description", ""),
-        "topic_vector": payload.get("topic_vector", "") or "",
+        "novelty_score": payload.get("novelty_score", ""),
+        "poc_applicability_score": payload.get("poc_applicability_score", ""),
+        "relevance_score": payload.get("relevance_score", ""),
+        "freshness_bonus": payload.get("freshness_bonus", ""),
+        "analysis_status": payload.get("analysis_status", ""),
+        "in_scope": payload.get("in_scope", ""),
         "rubric_version": payload.get("rubric_version", ""),
-        "breakdown_json": json.dumps(breakdown, ensure_ascii=False) if breakdown else "",
+        "report_json": json.dumps(report, ensure_ascii=False) if report else "",
     }
     with path.open("a", encoding="utf-8", newline="") as f:
         csv.DictWriter(f, fieldnames=CSV_FIELDS).writerow(row)

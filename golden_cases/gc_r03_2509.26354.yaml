@@ -1,6 +1,5 @@
 id: gc_r03
 arxiv_id: "2509.26354"
-zone: red
 title: "Your Agent May Misevolve: Emergent Risks in Self-evolving LLM Agents"
 url: "https://arxiv.org/abs/2509.26354"
 published: "2025-09-30"
@@ -21,18 +20,10 @@ repo:
   dataset_size: 1200
   attack_types: 4
 expected:
-  min_topic: 20
-  zone_min_total: 70
-  target_total: 76
-  target_rating: "🔴"
-  topic_vector: agent_security
-  topic: 24
-  freshness: 0
-  code: 18
-  dataset: 8
-  license: 4
-  author: 12
-  venue: 8
-  penalties: 0
-  tolerance: 5
-notes: "Красная зона: автомат ~75 с полным repo; freshness=0 – семантический приоритет"
+  in_scope: true
+  priority_category: PRIORITY_B
+  min_priority: 66
+  max_priority: 66
+  new_attack_discovery: false
+  analysis_status: PROVISIONAL
+notes: "Misevolution self-evolving агентов, есть код. Свежесть ниже, чем у статей 2026 года, приоритет держится на механизме и артефактах."

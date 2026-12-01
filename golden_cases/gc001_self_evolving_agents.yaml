@@ -8,16 +8,10 @@ text: |
   Case studies show agent data exfiltration and unauthorized agent action in open-source frameworks.
   No public code repository at time of review.
 expected:
-  topic_vector: agent_security
-  topic: 24
-  freshness: 15
-  code: 0
-  dataset: 0
-  license: 0
-  author: 8
-  venue: 2
-  penalties: 0
-  total: 49
-  rating_emoji: "⚪"
-  tolerance: 5
-notes: "High topic relevance but no code; reserve/reject borderline without LLM author boost"
+  in_scope: true
+  priority_category: RESERVE
+  min_priority: 61
+  max_priority: 61
+  new_attack_discovery: false
+  analysis_status: PROVISIONAL
+notes: "Self-evolving agents, аннотация без кода. Резерв: механизм есть, сравнение с прошлыми работами не закрыто."

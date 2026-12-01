@@ -17,11 +17,14 @@ from tbsf.ingest import extract_urls
 from tbsf.storage import save_evaluation_csv
 
 
-PROMPT_HEADER = """TBSF Agent (оценка публикаций GenAI / agent security)
+PROMPT_HEADER = """TBSF 2.0 (экосистема GenAI Security)
 
-Представьте ваши ссылки на статьи (arXiv или arXiv PDF).
+Представьте ссылки на статьи (arXiv или arXiv PDF).
 Можно вставить несколько ссылок сразу или по одной на строку.
-Пустая строка – начать оценку. Команда exit – выход.
+Пустая строка начинает оценку. Команда exit завершает работу.
+
+Автоматический проход по аннотации не ставит PRIORITY_A и не включает
+NEW_ATTACK_DISCOVERY: для этого нужен разбор полного текста.
 """
 
 

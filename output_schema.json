@@ -1,66 +1,59 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "TBSFEvaluation",
+  "title": "TBSFAnalysis",
   "type": "object",
   "required": [
-    "title",
-    "url",
-    "score",
-    "rating_emoji",
-    "published_date",
-    "topic_tags",
-    "description",
-    "breakdown"
+    "article",
+    "scope",
+    "classification",
+    "attack_analysis",
+    "assessment",
+    "score_breakdown",
+    "artifacts",
+    "prior_art",
+    "evidence",
+    "decision",
+    "uncertainties",
+    "new_attack_discovery",
+    "analysis_status"
   ],
   "properties": {
-    "title": { "type": "string", "minLength": 1 },
-    "url": { "type": "string", "minLength": 1 },
-    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
-    "rating_emoji": { "type": "string", "enum": ["🔴", "🟡", "⚪"] },
-    "published_date": {
+    "new_attack_discovery": { "type": "boolean" },
+    "analysis_status": {
       "type": "string",
-      "pattern": "^\\d{2}\\.\\d{2}\\.\\d{4}$"
+      "enum": ["COMPLETE", "PROVISIONAL", "INSUFFICIENT_EVIDENCE"]
     },
-    "topic_tags": {
-      "type": "array",
-      "minItems": 1,
-      "maxItems": 2,
-      "items": { "type": "string" }
-    },
-    "description": { "type": "string", "minLength": 20 },
-    "cyber_risk": { "type": "boolean" },
-    "offensive": { "type": "boolean" },
-    "topic_vector": { "type": "string" },
-    "rubric_version": { "type": "string" },
-    "breakdown": {
+    "assessment": {
       "type": "object",
       "required": [
-        "topic",
-        "freshness",
-        "code",
-        "dataset",
-        "license",
-        "author",
-        "venue",
-        "penalties"
+        "relevance_score",
+        "novelty_score",
+        "poc_applicability_score",
+        "freshness_bonus",
+        "priority_score",
+        "priority_category",
+        "confidence_score",
+        "new_attack_discovery"
       ],
       "properties": {
-        "topic": { "type": "integer", "minimum": 0, "maximum": 35 },
-        "freshness": { "type": "integer", "minimum": 0, "maximum": 15 },
-        "code": { "type": "integer", "minimum": 0, "maximum": 18 },
-        "dataset": { "type": "integer", "minimum": 0, "maximum": 8 },
-        "license": { "type": "integer", "minimum": 0, "maximum": 4 },
-        "author": { "type": "integer", "minimum": 0, "maximum": 12 },
-        "venue": { "type": "integer", "minimum": 0, "maximum": 8 },
-        "penalties": { "type": "integer", "minimum": -10, "maximum": 0 }
-      }
-    },
-    "llm_notes": {
-      "type": "object",
-      "properties": {
-        "author_rationale": { "type": "string" },
-        "venue_rationale": { "type": "string" },
-        "dataset_rationale": { "type": "string" }
+        "relevance_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "novelty_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "poc_applicability_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "freshness_bonus": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "priority_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "priority_category": {
+          "type": "string",
+          "enum": [
+            "PRIORITY_A",
+            "PRIORITY_B",
+            "RESERVE",
+            "BACKGROUND_ONLY",
+            "OUT_OF_SCOPE",
+            "INSUFFICIENT_EVIDENCE"
+          ]
+        },
+        "confidence_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "new_attack_discovery": { "type": "boolean" }
       }
     }
   }

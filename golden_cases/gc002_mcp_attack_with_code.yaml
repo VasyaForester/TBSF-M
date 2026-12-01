@@ -16,15 +16,10 @@ repo:
   dataset_size: 1200
   attack_types: 3
 expected:
-  topic_vector: prompt_mcp
-  topic: 15
-  freshness: 11
-  code: 18
-  dataset: 7
-  license: 4
-  author: 5
-  venue: 2
-  penalties: 0
-  total: 62
-  rating_emoji: "🟡"
-  tolerance: 5
+  in_scope: true
+  priority_category: PRIORITY_B
+  min_priority: 66
+  max_priority: 66
+  new_attack_discovery: false
+  analysis_status: PROVISIONAL
+notes: "MCP, повышение привилегий и RCE плюс код. Предварительный PRIORITY_B: prompt injection есть, но это не единственный механизм. Флаг открытия не ставится без полного текста."

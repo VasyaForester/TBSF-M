@@ -1,0 +1,48 @@
+id: gc007
+title: "Cross-tenant read in an LLM serving scheduler"
+url: "https://example.org/serving-scheduler"
+published: "2026-06-01"
+full_text: true
+text: |
+  Full-text review of a cross-tenant data leak in an LLM inference scheduler.
+  The attacker has query access to a shared vLLM endpoint and reads another tenant's prompt cache.
+  The mechanism is a missing isolation check in the scheduler, not a prompt injection.
+  Related work on multi-tenant serving does not cross this boundary.
+  Code, configuration and the experiment harness are described step by step.
+override:
+  in_scope: true
+  analysis_status: COMPLETE
+  contribution_type: OFFENSIVE
+  novelty_type: NEW_EXPLOITATION_MECHANISM
+  tier: TIER_1
+  prompt_injection_dependency: NONE
+  target_components:
+    - LLM Infrastructure
+  primary_category: LLM Infrastructure Security
+  r1: 25
+  r2: 25
+  r3: 25
+  r4: 20
+  n1: 35
+  n2: 20
+  n3: 15
+  n4: 15
+  p1: 25
+  p2: 15
+  p3: 15
+  p4: 15
+  p5: 10
+  attack_mechanism: "Missing tenant check in the serving scheduler exposes another tenant's cached prompts."
+  prior_art:
+    - title: "Earlier tenant study"
+      url: "https://example.org/prior"
+      similarity: "Studies multi-tenant serving."
+      difference: "Does not cross the scheduler boundary."
+expected:
+  in_scope: true
+  priority_category: PRIORITY_A
+  min_priority: 86
+  max_priority: 86
+  new_attack_discovery: true
+  analysis_status: COMPLETE
+notes: "Завершенный разбор. Балл выше 80, ворота PRIORITY_A выполнены, флаг NEW_ATTACK_DISCOVERY включен."

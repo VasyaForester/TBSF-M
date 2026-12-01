@@ -7,11 +7,16 @@ from tbsf.storage import (
 )
 
 __all__ = [
+    "init_db",
     "save_evaluation",
     "is_processed",
     "mark_processed",
     "get_last_run",
 ]
+
+
+def init_db() -> None:
+    return None
 
 
 def save_evaluation(payload: dict, arxiv_id: str | None = None, **_) -> None:

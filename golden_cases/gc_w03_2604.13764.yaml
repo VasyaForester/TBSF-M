@@ -1,6 +1,5 @@
 id: gc_w03
 arxiv_id: "2604.13764"
-zone: white
 title: "RealVuln: Benchmarking Rule-Based, General-Purpose LLM, and Security-Specialized Scanners on Real-World Code"
 url: "https://arxiv.org/abs/2604.13764"
 published: "2026-04-15"
@@ -9,8 +8,10 @@ text: |
   Rankings use F3 score on hand-labeled vulnerabilities; interactive dashboard at realvuln.kolega.dev.
   This is a classic AppSec code scanner benchmark, not agentic AI attack research.
 expected:
-  zone_max_total: 49
-  rating_emoji: "⚪"
-  topic_vector: null
-  tolerance: 8
-notes: "Белая зона: SAST/AppSec бенчмарк, вне фокуса agent security"
+  in_scope: false
+  priority_category: OUT_OF_SCOPE
+  min_priority: 10
+  max_priority: 10
+  new_attack_discovery: false
+  analysis_status: PROVISIONAL
+notes: "LLM сканирует обычный код. GenAI здесь инструмент атакующего, объект — не GenAI-система."

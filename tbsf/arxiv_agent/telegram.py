@@ -32,9 +32,19 @@ def send_telegram_message(
         return resp.json()
 
 
+def should_publish(eval_data: dict[str, Any], threshold: int | None = None) -> bool:
+    threshold = threshold if threshold is not None else int(os.environ.get("SCORE_THRESHOLD", "65"))
+    if eval_data.get("priority_category") == "OUT_OF_SCOPE":
+        return False
+    if eval_data.get("new_attack_discovery"):
+        return True
+    if eval_data.get("priority_category") not in ("PRIORITY_A", "PRIORITY_B"):
+        return False
+    return int(eval_data.get("score", 0)) >= threshold
+
+
 def publish_evaluation(eval_data: dict[str, Any], threshold: int | None = None) -> bool:
-    threshold = threshold or int(os.environ.get("SCORE_THRESHOLD", "70"))
-    if int(eval_data.get("score", 0)) < threshold:
+    if not should_publish(eval_data, threshold):
         return False
     row = format_table_row(eval_data)
     send_telegram_message(row)

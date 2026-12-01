@@ -15,15 +15,10 @@ repo:
   dataset_size: 800
   attack_types: 4
 expected:
-  topic_vector: agent_security
-  topic: 24
-  freshness: 15
-  code: 18
-  dataset: 6
-  license: 4
-  author: 10
-  venue: 2
-  penalties: 0
-  total: 79
-  rating_emoji: "🔴"
-  tolerance: 5
+  in_scope: true
+  priority_category: PRIORITY_B
+  min_priority: 66
+  max_priority: 66
+  new_attack_discovery: false
+  analysis_status: PROVISIONAL
+notes: "Угон агента, кража учетных данных и код. Код поднимает PoC, но аннотация не доказывает новый класс атаки."

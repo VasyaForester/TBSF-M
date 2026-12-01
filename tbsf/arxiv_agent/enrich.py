@@ -43,9 +43,12 @@ def enriched_to_paper_input(data: dict[str, Any]) -> PaperInput:
     return PaperInput(
         title=data.get("title", ""),
         text=data.get("text", ""),
+        url=data.get("url", ""),
         published=data.get("published"),
         authors=list(data.get("authors", [])),
         affiliations=list(data.get("affiliations", [])),
         venue_hint=data.get("venue_hint", "arxiv"),
         repo=data.get("repo"),
+        repo_url=data.get("repo_url") or "",
+        arxiv_id=data.get("arxiv_id"),
     )

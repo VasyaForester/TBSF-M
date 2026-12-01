@@ -12,8 +12,6 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 from tbsf.formatter import format_expansion, format_table_row
-from tbsf.llm_eval import llm_result_from_dict, merge_llm_result
-from tbsf.repo_checks import check_github_repo, extract_github_urls
 from tbsf.scorer import DeterministicScorer, PaperInput, RepoInfo
 
 
@@ -26,7 +24,8 @@ def main() -> int:
     parser.add_argument("--file", type=Path, help="Read text from file")
     parser.add_argument("--github", help="GitHub repo URL for code checks")
     parser.add_argument("--expand", action="store_true", help="Print score breakdown")
-    parser.add_argument("--json", action="store_true", help="Print JSON result")
+    parser.add_argument("--json", action="store_true", help="Print the analysis JSON")
+    parser.add_argument("--full-text", action="store_true", help="Mark the input as a full paper")
     args = parser.parse_args()
 
     text = args.text
@@ -36,8 +35,12 @@ def main() -> int:
     repo: RepoInfo | None = None
     github = args.github
     if not github:
+        from tbsf.repo_checks import check_github_repo, extract_github_urls
+
         urls = extract_github_urls(text)
         github = urls[0] if urls else None
+    else:
+        from tbsf.repo_checks import check_github_repo
     if github:
         repo = check_github_repo(github).info
 
@@ -47,36 +50,14 @@ def main() -> int:
         url=args.url,
         published=args.published or None,
         repo=repo,
+        repo_url=github or "",
+        full_text=args.full_text,
     )
     scorer = DeterministicScorer()
-    bd = scorer.evaluate(paper)
-    eval_data = {
-        "title": paper.title,
-        "url": paper.url,
-        "score": bd.total,
-        "rating_emoji": scorer.rating_emoji(bd.total),
-        "published_date": scorer.format_date(paper.published),
-        "topic_tags": ["другое"],
-        "description": (
-            f"Автооценка TBSF v{scorer.rubric.version}, vector={bd.topic_vector}. "
-            f"Выглядит частично релевантной: для описания нужен LLM."
-        ),
-        "topic_vector": bd.topic_vector,
-        "rubric_version": scorer.rubric.version,
-        "breakdown": {
-            "topic": bd.topic,
-            "freshness": bd.freshness,
-            "code": bd.code,
-            "dataset": bd.dataset,
-            "license": bd.license,
-            "author": bd.author,
-            "venue": bd.venue,
-            "penalties": bd.penalties,
-        },
-    }
+    eval_data = scorer.project(scorer.evaluate(paper))
 
     if args.json:
-        print(json.dumps(eval_data, ensure_ascii=False, indent=2))
+        print(json.dumps(eval_data["report"], ensure_ascii=False, indent=2))
     elif args.expand:
         print(format_expansion(eval_data))
     else:
