@@ -21,21 +21,20 @@ Priority = Novelty × 0.40 + PoC × 0.35 + Relevance × 0.20 + Freshness
 ## Область
 
 ```mermaid
-flowchart LR
-  subgraph inScope [Объект атаки — GenAI]
-    agents[Агенты и runtime]
-    proto[MCP и A2A]
-    models[Модели и дообучение]
-    rag[RAG]
-    vectors[Векторные базы]
-    infra[Serving и шлюзы]
-    tools[Инструменты и плагины]
-    supply[Цепочка поставки]
-    sandbox[Песочница и runtime]
-    modal[Мультимодальность]
-  end
-  attacker[GenAI как инструмент атакующего] --> ordinary[Обычная IT-система]
-  ordinary --> out[OUT_OF_SCOPE]
+flowchart TB
+  core["Объект атаки: GenAI"]
+  core --> agents["Агенты и runtime"]
+  core --> proto["MCP и A2A"]
+  core --> models["Модели и дообучение"]
+  core --> rag["RAG"]
+  core --> vectors["Векторные базы"]
+  core --> infra["Serving и шлюзы"]
+  core --> tools["Инструменты и плагины"]
+  core --> supply["Цепочка поставки"]
+  core --> sandbox["Песочница и runtime"]
+  core --> modal["Мультимодальность"]
+  attacker["GenAI как инструмент атакующего"] --> ordinary["Обычная IT-система"]
+  ordinary --> oos["OUT_OF_SCOPE"]
 ```
 
 В области работа, где GenAI взламывают, отравляют, обходят или используют как часть атакуемой системы. Сюда входит и уязвимость сервера, который обслуживает модель.
@@ -50,22 +49,22 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  start[Текст, дата, артефакты] --> scope{GenAI является объектом атаки?}
-  scope -->|нет| oos[OUT_OF_SCOPE]
-  scope -->|да| scores[R1-R4, N1-N4, P1-P5, свежесть]
-  scores --> caps{Только инъекция, jailbreak, защита или обзор?}
-  caps -->|да| low[Priority не выше 49]
-  low --> back[BACKGROUND_ONLY]
-  caps -->|нет| formula[Формула 40 / 35 / 20 / 5]
-  formula --> gates{Ворота категории}
-  gates -->|балл, новизна, PoC, детализация и полный разбор| a[PRIORITY_A]
-  gates -->|балл, новизна и PoC| b[PRIORITY_B]
-  gates -->|балл от 50| reserve[RESERVE]
+  start["Текст и артефакты"] --> scope{"GenAI является объектом атаки?"}
+  scope -->|нет| oos["OUT_OF_SCOPE"]
+  scope -->|да| scores["Оценки R N P и свежесть"]
+  scores --> caps{"Только инъекция jailbreak защита или обзор?"}
+  caps -->|да| low["Priority не выше 49"]
+  low --> back["BACKGROUND_ONLY"]
+  caps -->|нет| formula["Формула 40 35 20 5"]
+  formula --> gates{"Ворота категории"}
+  gates -->|полный разбор| a["PRIORITY_A"]
+  gates -->|балл новизна и PoC| b["PRIORITY_B"]
+  gates -->|балл от 50| reserve["RESERVE"]
   gates -->|ниже| back
-  a --> flag{Новый механизм подтвержден?}
+  a --> flag{"Новый механизм подтвержден?"}
   b --> flag
-  flag -->|да| disc[NEW_ATTACK_DISCOVERY]
-  flag -->|нет| queue[Обычная очередь категории]
+  flag -->|да| disc["NEW_ATTACK_DISCOVERY"]
+  flag -->|нет| queue["Обычная очередь категории"]
 ```
 
 Автоматический проход читает переданный текст и метаданные репозитория. Он остается в статусе `PROVISIONAL` и может поставить `PRIORITY_B` или `RESERVE`. `PRIORITY_A` и `new_attack_discovery` появляются после разбора полного текста со статусом `COMPLETE`.
@@ -118,10 +117,10 @@ Prompt injection или jailbreak без отдельного механизма
 
 ```mermaid
 flowchart LR
-  m[Самостоятельный механизм] --> ok[Флаг включен]
-  p[Это не вариация инъекции или jailbreak] --> ok
-  d[Отличие от прошлых работ аргументировано] --> ok
-  t[Деталей хватает, чтобы проверить гипотезу] --> ok
+  m["Самостоятельный механизм"] --> ok["Флаг включен"]
+  p["Не вариация инъекции или jailbreak"] --> ok
+  d["Отличие от прошлых работ"] --> ok
+  t["Деталей хватает для проверки"] --> ok
 ```
 
 В числах: N1 ≥ 30, N2 ≥ 12, N4 ≥ 15, P1 ≥ 15, зависимость от prompt injection не `CORE`, тип новизны из списка новых механизмов в [`rubric.yaml`](rubric.yaml).
